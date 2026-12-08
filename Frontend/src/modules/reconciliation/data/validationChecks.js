@@ -43,25 +43,9 @@ export const POPULATION_CHECKS = [
   },
   {
     id: "pop-3",
-    label: "Step 3 - P3/P4/P5: Break population reconciles to the ticketing system",
+    label: "Step 3 - Full-population sweep on A4",
     detail:
-      "Reconciling the recon tool's own break count to R3, then R3 to the ticketing system extract (R4), then confirming every ticketing system record traces back to a recon break.",
-    subChecks: [
-      "Comparing R2's BREAK_COUNT total (164) to R3's row count",
-      "Matching all 164 R3 breaks against R4 on ITEM_REF + amount",
-      "Tracing all 161 R4 records back to an R3 break",
-    ],
-    points: [
-      "P3 - 164 vs 164. Agrees.",
-      "P4 - 164 R3 breaks vs 161 R4 records. Difference of 3 - three breaks with no matching ticketing system record.",
-      "P5 - all 161 ticketing system records trace to a recon break. No orphan entries.",
-    ],
-  },
-  {
-    id: "pop-4",
-    label: "Step 4 - Full-population sweep on A4",
-    detail:
-      "Since A4 (break logged in the ticketing system, completeness) is fully deterministic from R3 vs R4, I'm testing it across every break in the population, explaining the P4 difference.",
+      "Since A4 (break logged in the ticketing system, completeness) is fully deterministic from R3 vs R4, I'm testing it across every break in the population.",
     subChecks: [
       "Flagging every R3 break with no ITEM_REF/amount match in R4",
       "Confirming REC-C-EUR-20260803 / C-EUR-0803-01 has no ticketing system record",
@@ -69,20 +53,20 @@ export const POPULATION_CHECKS = [
       "Confirming REC-P-HKSC-20260804 / P-HKSC-0804-01 has no ticketing system record",
     ],
     points: [
-      "3 breaks across the population have no ticketing system record - the same 3 driving the P4 difference.",
+      "3 breaks across the population have no ticketing system record.",
     ],
   },
   {
-    id: "pop-5",
+    id: "pop-4",
     label: "Finishing up",
     detail: "Compiling the completeness & accuracy check, the break-level findings and the full-population sweep.",
     subChecks: [
-      "Assembling the Population Completeness & Accuracy table (P1-P5)",
+      "Assembling the Population Completeness & Accuracy table (P1-P2)",
       "Assembling the break-level findings",
       "Assembling the supplementary full-population analytics",
     ],
     points: [
-      "Population testing complete - P1, P2, P3 and P5 agree; P4's difference of 3 is fully explained by the full-population A4 sweep.",
+      "Population testing complete - P1 and P2 agree; the full-population A4 sweep flagged 3 breaks with no ticketing system record.",
     ],
   },
 ];
