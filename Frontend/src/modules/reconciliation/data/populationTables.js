@@ -108,7 +108,7 @@
 
 
 // Tables produced from the population-file upload step: the IPE completeness/accuracy
-// check (P1-P5), an illustrative break-level testing table (every break in the
+// check (P1-P2), an illustrative break-level testing table (every break in the
 // reconciliations, full attribute column set), and a supplementary full-population
 // analytics table for the one attribute (A4, break logged in the ticketing
 // system) that can be tested
@@ -118,7 +118,7 @@
 
 export const POPULATION_COMPLETENESS = {
   title: "Population Completeness & Accuracy",
-  note: "R1 inventory, R2 recon population, R3 break output and R4 ticketing system extract agree end-to-end.",
+  note: "R1 inventory and R2 recon population agree end-to-end.",
   columns: [
     { key: "ref", label: "Ref" },
     { key: "check", label: "Check" },
@@ -133,9 +133,6 @@ export const POPULATION_COMPLETENESS = {
   rows: [
     { ref: "P1", check: "Expected instances (streams x business days) vs recon tool population", valueA: 125, sourceA: "R1 inventory (5) x calendar (25)", valueB: 125, sourceB: "R2 population", difference: 0, result: "Agrees", note: "Agrees - no missing or extra instances" },
     { ref: "P2", check: "R2 rows vs IPE report 'Rows returned'", valueA: 125, sourceA: "R2", valueB: 125, sourceB: "IPE_R2 PDF", difference: 0, result: "Agrees", note: "Report parameters cover all streams and dates" },
-    { ref: "P3", check: "Break count per population vs recon tool break output", valueA: 164, sourceA: "R2 BREAK_COUNT total", valueB: 164, sourceB: "R3 rows", difference: 0, result: "Agrees", note: "Agrees" },
-    { ref: "P4", check: "Recon tool breaks vs ticketing system records", valueA: 164, sourceA: "R3 rows", valueB: 161, sourceB: "R4 rows", difference: 3, result: "Difference", note: "Difference = breaks not logged in the ticketing system - tested under A4" },
-    { ref: "P5", check: "Ticketing system records traced to recon output", valueA: 161, sourceA: "R4 rows", valueB: 161, sourceB: "R4 matched to R3", difference: 0, result: "Agrees", note: "All ticketing system records trace to a recon break (no orphan entries)" },
   ],
 };
 
